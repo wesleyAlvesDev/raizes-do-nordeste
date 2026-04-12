@@ -1,0 +1,2999 @@
+openapi: 3.1.0
+info:
+  title: Raízes do Nordeste API
+  version: v1
+servers:
+- url: http://localhost:8080
+  description: Generated server url
+security:
+- bearerAuth: []
+tags:
+- name: Associados
+  description: Endpoints de Associados
+- name: Usuários
+  description: Endpoints de Usuários Associados e Clientes
+- name: Fidelidade
+  description: Endpoints de Fidelidade
+- name: Pedidos
+  description: Endpoints de Pedidos
+- name: Produtos
+  description: Endpoints de Produtos
+- name: Pagementos
+  description: Endpoints de Pagementos
+- name: Unidades
+  description: Endpoints de unidades
+- name: Clientes
+  description: Endpoints de Clientes
+- name: Estoque
+  description: Endpoints de Estoque
+- name: Autenticação
+  description: Endpoints de autenticação
+paths:
+  /usuarios/clientes/{id}:
+    get:
+      tags:
+      - Usuários
+      summary: Buscar por ID
+      operationId: findByClientId
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserOutput"
+    put:
+      tags:
+      - Usuários
+      summary: Atualizar
+      operationId: updateClient
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserInput"
+        required: true
+      responses:
+        "200":
+          description: Sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserOutput"
+    delete:
+      tags:
+      - Usuários
+      summary: Excluir
+      operationId: deleteClient
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Sucesso
+  /unidades/{id}:
+    get:
+      tags:
+      - Unidades
+      summary: Buscar unidade por ID
+      operationId: findById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Unidade encontrada
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UnitOutput"
+        "404":
+          description: Unidade não encontrada
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    put:
+      tags:
+      - Unidades
+      summary: Atualizar dados de uma unidade existente
+      operationId: update
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUnitInput"
+        required: true
+      responses:
+        "200":
+          description: Unidade atualizada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UnitOutput"
+        "404":
+          description: Unidade não encontrada
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "400":
+          description: Dados inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UnitOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    delete:
+      tags:
+      - Unidades
+      summary: Remover unidade da rede
+      operationId: delete
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Unidade removida com sucesso
+        "404":
+          description: Unidade não encontrada
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /produtos/{id}:
+    get:
+      tags:
+      - Produtos
+      summary: Buscar produto por ID
+      operationId: findById_1
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Produto encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProductOutput"
+        "404":
+          description: Produto não encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProductOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    put:
+      tags:
+      - Produtos
+      summary: Atualizar dados de um produto existente
+      operationId: update_1
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProductInput"
+        required: true
+      responses:
+        "200":
+          description: Produto atualizado com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProductOutput"
+        "404":
+          description: Produto não encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProductOutput"
+        "400":
+          description: Dados inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProductOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    delete:
+      tags:
+      - Produtos
+      summary: Remover produto do catálogo
+      operationId: delete_1
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Produto removido com sucesso
+        "404":
+          description: Produto não encontrado
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /estoque/{id}:
+    get:
+      tags:
+      - Estoque
+      summary: Buscar item de estoque por ID
+      operationId: findById_2
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Item de estoque encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/StockProductOutput"
+        "404":
+          description: Item de estoque não encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/StockProductOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    put:
+      tags:
+      - Estoque
+      summary: "Atualizar dados do estoque (preço, quantidade ou disponibilidade)"
+      operationId: update_2
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStockProductInput"
+        required: true
+      responses:
+        "200":
+          description: Estoque atualizado com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/StockProductOutput"
+        "404":
+          description: Item de estoque não encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/StockProductOutput"
+        "400":
+          description: Dados inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/StockProductOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    delete:
+      tags:
+      - Estoque
+      summary: Remover produto do estoque da unidade
+      operationId: delete_2
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Produto removido do estoque com sucesso
+        "404":
+          description: Item de estoque não encontrado
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /clientes/{id}:
+    get:
+      tags:
+      - Clientes
+      summary: Buscar cliente por ID
+      operationId: findById_3
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Cliente encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ClientOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "404":
+          description: Cliente não encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ClientOutput"
+    put:
+      tags:
+      - Clientes
+      summary: Atualizar dados do cliente
+      operationId: update_3
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateClientInput"
+        required: true
+      responses:
+        "200":
+          description: Cliente atualizado com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ClientOutput"
+        "400":
+          description: Dados inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ClientOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "404":
+          description: Cliente não encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ClientOutput"
+    delete:
+      tags:
+      - Clientes
+      summary: Remover cliente (exclusão lógica ou física)
+      operationId: delete_3
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "204":
+          description: Cliente removido com sucesso
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "404":
+          description: Cliente não encontrado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /associados/{id}:
+    get:
+      tags:
+      - Associados
+      summary: Buscar associado por ID
+      operationId: findById_4
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Associado encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AssociatedOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "404":
+          description: Associado não encontrado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    put:
+      tags:
+      - Associados
+      summary: Atualizar associado
+      operationId: update_4
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAssociatedInput"
+        required: true
+      responses:
+        "200":
+          description: Associado atualizado com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AssociatedOutput"
+        "400":
+          description: Dados inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AssociatedOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "404":
+          description: Associado não encontrado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    delete:
+      tags:
+      - Associados
+      summary: Remover vínculo entre usuário e unidade
+      operationId: delete_4
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Associado removido com sucesso
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "404":
+          description: Associado não encontrado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /usuarios/clientes:
+    get:
+      tags:
+      - Usuários
+      summary: Buscar Todos
+      operationId: findAllClient
+      parameters:
+      - name: pageable
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/Pageable"
+      responses:
+        "200":
+          description: Sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageUserOutput"
+    post:
+      tags:
+      - Usuários
+      summary: Cadastrar Cliente
+      operationId: createClient
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterClientInput"
+        required: true
+      responses:
+        "200":
+          description: Sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserOutput"
+  /unidades:
+    get:
+      tags:
+      - Unidades
+      summary: Listar unidades da rede com paginação
+      operationId: findAll
+      parameters:
+      - name: pageable
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/Pageable"
+      responses:
+        "200":
+          description: Lista de unidades retornada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageUnitOutput"
+    post:
+      tags:
+      - Unidades
+      summary: Cadastrar nova unidade da rede
+      operationId: create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterUnitInput"
+        required: true
+      responses:
+        "201":
+          description: Unidade criada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UnitOutput"
+        "400":
+          description: Dados inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UnitOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /produtos:
+    get:
+      tags:
+      - Produtos
+      summary: Listar produtos com paginação
+      operationId: findAll_1
+      parameters:
+      - name: pageable
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/Pageable"
+      responses:
+        "200":
+          description: Lista de produtos retornada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageProductOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    post:
+      tags:
+      - Produtos
+      summary: Cadastrar novo produto no catálogo
+      operationId: create_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterProductInput"
+        required: true
+      responses:
+        "201":
+          description: Produto criado com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProductOutput"
+        "400":
+          description: Dados inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProductOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /pedidos:
+    get:
+      tags:
+      - Pedidos
+      summary: Listar pedidos (filtro por canal)
+      operationId: findAll_2
+      parameters:
+      - name: requestChannel
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - APP
+          - TOTEM
+          - BALCAO
+          - PICKUP
+          - WEB
+      responses:
+        "200":
+          description: Sucesso
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OrderResponse"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    post:
+      tags:
+      - Pedidos
+      summary: Criar pedido
+      operationId: create_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOrderRequest"
+        required: true
+      responses:
+        "201":
+          description: Sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /pagamentos/{orderId}:
+    post:
+      tags:
+      - Pagementos
+      summary: Iniciar pagamento do pedido informando a forma de pagamento
+      operationId: pay
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentMethodRequest"
+        required: true
+      responses:
+        "200":
+          description: Pagamento iniciado com sucesso
+          content:
+            '*/*':
+              schema:
+                type: string
+        "400":
+          description: Forma de pagamento inválida
+          content:
+            '*/*':
+              schema:
+                type: string
+        "404":
+          description: Pedido não encontrado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /pagamentos/{orderId}/confirm:
+    post:
+      tags:
+      - Pagementos
+      summary: Confirmar pagamento e atualizar status do pedido
+      operationId: confirm
+      parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Pagamento confirmado com sucesso
+          content:
+            '*/*':
+              schema:
+                type: string
+        "400":
+          description: Pagamento não pode ser confirmado
+          content:
+            '*/*':
+              schema:
+                type: string
+        "404":
+          description: Pedido não encontrado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /fidelidade/{clientId}/redeem:
+    post:
+      tags:
+      - Fidelidade
+      summary: Resgatar pontos do cliente (consumo de fidelidade)
+      operationId: redeem
+      parameters:
+      - name: clientId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: points
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: Pontos resgatados com sucesso
+        "400":
+          description: Saldo insuficiente
+        "404":
+          description: Cliente não encontrado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /fidelidade/{clientId}/earn:
+    post:
+      tags:
+      - Fidelidade
+      summary: Adicionar pontos ao cliente (acúmulo de fidelidade)
+      operationId: earn
+      parameters:
+      - name: clientId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: points
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: Pontos adicionados com sucesso
+        "400":
+          description: Quantidade de pontos inválida
+        "404":
+          description: Cliente não encontrado
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /estoque:
+    get:
+      tags:
+      - Estoque
+      summary: Listar itens de estoque com paginação
+      operationId: findAll_3
+      parameters:
+      - name: pageable
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/Pageable"
+      responses:
+        "200":
+          description: Lista de estoque retornada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageStockProductOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    post:
+      tags:
+      - Estoque
+      summary: "Cadastrar produto no estoque de uma unidade (definir preço, quantidade\
+        \ e disponibilidade)"
+      operationId: create_3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterStockProductInput"
+        required: true
+      responses:
+        "201":
+          description: Produto adicionado ao estoque com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/StockProductOutput"
+        "400":
+          description: Dados inválidos ou produto já cadastrado na unidade
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/StockProductOutput"
+        "404":
+          description: Produto ou unidade não encontrados
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/StockProductOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /clientes:
+    get:
+      tags:
+      - Clientes
+      summary: Listar clientes com paginação
+      operationId: findAll_4
+      parameters:
+      - name: pageable
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/Pageable"
+      responses:
+        "200":
+          description: Lista de clientes retornada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageClientOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    post:
+      tags:
+      - Clientes
+      summary: Cadastrar novo cliente
+      operationId: create_4
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterClientInput"
+        required: true
+      responses:
+        "201":
+          description: Cliente criado com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ClientOutput"
+        "400":
+          description: Dados inválidos
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ClientOutput"
+        "409":
+          description: "Cliente já cadastrado (ex.: email duplicado)"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ClientOutput"
+  /auth/login:
+    post:
+      tags:
+      - Autenticação
+      summary: Autenticar usuário e gerar token JWT
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+        required: true
+      responses:
+        "200":
+          description: Autenticação realizada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AuthOutput"
+        "400":
+          description: Dados de login inválidos
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Credenciais inválidas
+                    status: 400
+                    path: /auth/login
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /associados:
+    get:
+      tags:
+      - Associados
+      summary: Listar associados com paginação
+      operationId: findAll_5
+      parameters:
+      - name: pageable
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/Pageable"
+      responses:
+        "200":
+          description: Lista de associados retornada com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageAssociatedOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+    post:
+      tags:
+      - Associados
+      summary: Criar Associado
+      operationId: create_5
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterAssociatedInput"
+        required: true
+      responses:
+        "201":
+          description: Associado criado com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AssociatedOutput"
+        "400":
+          description: Dados inválidos ou vínculo já existente
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AssociatedOutput"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "404":
+          description: Usuário ou unidade não encontrados
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /pedidos/{id}/status:
+    patch:
+      tags:
+      - Pedidos
+      summary: Atualizar status do pedido
+      operationId: updateStatus
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: status
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - CREATED
+          - PAID
+          - CONFIRMED
+          - CANCELLED
+      responses:
+        "200":
+          description: Sucesso
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /pedidos/{id}:
+    get:
+      tags:
+      - Pedidos
+      summary: Buscar pedido por ID
+      operationId: findById_5
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /fidelidade/{clientId}/saldo:
+    get:
+      tags:
+      - Fidelidade
+      summary: Consultar saldo de pontos do cliente
+      operationId: saldo
+      parameters:
+      - name: clientId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Saldo retornado com sucesso
+          content:
+            '*/*':
+              schema:
+                type: integer
+                format: int32
+        "404":
+          description: Cliente não encontrado
+          content:
+            '*/*':
+              schema:
+                type: integer
+                format: int32
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /fidelidade/{clientId}/historico:
+    get:
+      tags:
+      - Fidelidade
+      summary: Consultar histórico de transações de pontos do cliente
+      operationId: historico
+      parameters:
+      - name: clientId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Histórico retornado com sucesso
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LoyaltyTransactionEntity"
+        "404":
+          description: Cliente não encontrado
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LoyaltyTransactionEntity"
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+  /estoque/unidade/{id}:
+    get:
+      tags:
+      - Estoque
+      summary: Consultar cardápio disponível de uma unidade (estoque + preço)
+      operationId: findByUnitId
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: pageable
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/Pageable"
+      responses:
+        "200":
+          description: Cardápio da unidade retornado com sucesso
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PageStockProductOutput"
+        "404":
+          description: Unidade não encontrada
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Mensagem
+                    status: 404
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "401":
+          description: Não autenticado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Não autenticado
+                    status: 401
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+        "403":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Erro:
+                  description: Erro
+                  value:
+                    message: Acesso Negado
+                    status: 403
+                    path: path
+                    timestamp: 2026-04-12T15:57:02.712059Z
+components:
+  schemas:
+    UpdateUserInput:
+      type: object
+      properties:
+        name:
+          type: string
+          example: João Silva
+        email:
+          type: string
+          example: "21094622052"
+        password:
+          type: string
+          example: "123456789"
+        role:
+          type: string
+          example: USUARIO
+        active:
+          type: boolean
+        unitCode:
+          type: integer
+          format: int64
+          example: 123
+      required:
+      - email
+      - name
+      - password
+      - role
+      - unitCode
+    Role:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+    UserOutput:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        email:
+          type: string
+        cpf:
+          type: string
+        roles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Role"
+          uniqueItems: true
+        active:
+          type: boolean
+    UpdateUnitInput:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Unidade Centro 2
+        code:
+          type: integer
+          format: int32
+          example: 103
+        address:
+          type: string
+          example: Rua das Flores
+        number:
+          type: integer
+          format: int32
+          example: 123
+        city:
+          type: string
+          example: São Paulo
+        state:
+          type: string
+          example: SP
+          maxLength: 2
+          minLength: 2
+        complement:
+          type: string
+          example: Sala 45
+        phone:
+          type: string
+          example: "+5511999999999"
+        active:
+          type: boolean
+          example: true
+      required:
+      - active
+      - address
+      - city
+      - code
+      - complement
+      - name
+      - number
+      - phone
+      - state
+    UnitOutput:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        code:
+          type: integer
+          format: int32
+        address:
+          type: string
+        number:
+          type: integer
+          format: int32
+        city:
+          type: string
+        state:
+          type: string
+        complement:
+          type: string
+        phone:
+          type: string
+        active:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    UpdateProductInput:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Refrigerante Cola 350ml
+        description:
+          type: string
+          example: Bebida gaseificada sabor cola
+        code:
+          type: integer
+          format: int64
+          example: 2001
+        category:
+          type: string
+          example: BEBIDA
+        distributor:
+          type: string
+          example: Fornecedor B
+      required:
+      - name
+    ProductOutput:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        description:
+          type: string
+        code:
+          type: integer
+          format: int64
+        category:
+          type: string
+        distributor:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    UpdateStockProductInput:
+      type: object
+      properties:
+        productId:
+          type: integer
+          format: int64
+          example: 3
+        unitId:
+          type: integer
+          format: int64
+          example: 1
+        price:
+          type: number
+          example: "8.00"
+        stock:
+          type: integer
+          format: int32
+          example: 100
+          minimum: 0
+        available:
+          type: boolean
+          example: true
+      required:
+      - available
+      - price
+      - productId
+      - stock
+      - unitId
+    StockProductOutput:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        productId:
+          type: integer
+          format: int64
+        unitId:
+          type: integer
+          format: int64
+        price:
+          type: number
+        stock:
+          type: integer
+          format: int32
+        available:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    UpdateClientInput:
+      type: object
+      properties:
+        name:
+          type: string
+          example: João Silva
+          minLength: 1
+        cpf:
+          type: string
+          example: "21094622052"
+        email:
+          type: string
+          example: joao@email.com
+          minLength: 1
+        password:
+          type: string
+          example: "123456789"
+          minLength: 1
+        acceptLgpd:
+          type: boolean
+          example: true
+        acceptMarketing:
+          type: boolean
+          example: true
+        phone:
+          type: string
+          example: "+5599999999999"
+        street:
+          type: string
+          example: Rua das Flores
+        number:
+          type: integer
+          format: int32
+          example: 123
+        complement:
+          type: string
+          example: Apto 45
+        neighborhood:
+          type: string
+          example: Centro
+        city:
+          type: string
+          example: São Paulo
+        state:
+          type: string
+          example: SP
+        zipCode:
+          type: string
+          example: "123456789"
+      required:
+      - acceptLgpd
+      - cpf
+      - email
+      - name
+      - password
+    ClientOutput:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        cpf:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        street:
+          type: string
+        number:
+          type: string
+        complement:
+          type: string
+        neighborhood:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        zip_code:
+          type: string
+        accept_lgpd:
+          type: boolean
+        accept_marketing:
+          type: boolean
+    UpdateAssociatedInput:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Nome Completo
+          example: João da Silca
+        email:
+          type: string
+          description: Email
+          example: joao@email.com
+        password:
+          type: string
+          description: Senha
+          example: "12345678"
+        cpf:
+          type: string
+          description: CPF
+          example: "72319680071"
+        role:
+          type: string
+          description: Papel do Usuário
+          example: ATENDENTE
+        unitCode:
+          type: integer
+          format: int32
+          description: Código da Unidade
+          example: 103
+        active:
+          type: boolean
+          description: Status do Usuário
+          example: true
+      required:
+      - active
+      - cpf
+      - email
+      - name
+      - password
+      - role
+      - unitCode
+    AssociatedOutput:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        email:
+          type: string
+        cpf:
+          type: string
+        roles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Role"
+          uniqueItems: true
+        unitId:
+          type: integer
+          format: int32
+        active:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    RegisterClientInput:
+      type: object
+      properties:
+        name:
+          type: string
+          example: João Silva
+          minLength: 1
+        cpf:
+          type: string
+          example: "21094622052"
+          minLength: 1
+        email:
+          type: string
+          example: joao@email.com
+          minLength: 1
+        password:
+          type: string
+          example: "123456789"
+          minLength: 1
+        acceptLgpd:
+          type: boolean
+          example: true
+        acceptMarketing:
+          type: boolean
+          example: true
+        phone:
+          type: string
+          example: "+5599999999999"
+        street:
+          type: string
+          example: Rua das Flores
+        number:
+          type: integer
+          format: int32
+          example: 123
+        complement:
+          type: string
+          example: Apto 45
+        neighborhood:
+          type: string
+          example: Centro
+        city:
+          type: string
+          example: São Paulo
+        state:
+          type: string
+          example: SP
+        zipCode:
+          type: string
+          example: "123456789"
+      required:
+      - acceptLgpd
+      - cpf
+      - email
+      - name
+      - password
+    RegisterUnitInput:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Unidade Centro 2
+        code:
+          type: integer
+          format: int32
+          example: 103
+        address:
+          type: string
+          example: Rua das Flores
+        number:
+          type: integer
+          format: int32
+          example: 123
+        city:
+          type: string
+          example: São Paulo
+        state:
+          type: string
+          example: SP
+          maxLength: 2
+          minLength: 2
+        complement:
+          type: string
+          example: Sala 45
+        phone:
+          type: string
+          example: "+5511999999999"
+        active:
+          type: boolean
+          example: true
+      required:
+      - active
+      - address
+      - city
+      - code
+      - complement
+      - name
+      - number
+      - phone
+      - state
+    RegisterProductInput:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Refrigerante Cola 350ml
+          minLength: 1
+        description:
+          type: string
+          example: Bebida gaseificada sabor cola
+          minLength: 1
+        code:
+          type: integer
+          format: int64
+          example: 2001
+        category:
+          type: string
+          example: BEBIDA
+        distributor:
+          type: string
+          example: Fornecedor B
+      required:
+      - code
+      - description
+      - name
+    CreateOrderRequest:
+      type: object
+      properties:
+        requestChannel:
+          type: string
+          enum:
+          - APP
+          - TOTEM
+          - BALCAO
+          - PICKUP
+          - WEB
+          example: APP
+        unitId:
+          type: integer
+          format: int64
+          example: 1
+        clientId:
+          type: integer
+          format: int64
+          example: 2
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderItemRequest"
+          minItems: 1
+      required:
+      - items
+      - requestChannel
+      - unitId
+    OrderItemRequest:
+      type: object
+      properties:
+        productId:
+          type: integer
+          format: int64
+          example: 1
+        quantity:
+          type: integer
+          format: int32
+          example: 10
+      required:
+      - productId
+      - quantity
+    OrderResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        requestChannel:
+          type: string
+          enum:
+          - APP
+          - TOTEM
+          - BALCAO
+          - PICKUP
+          - WEB
+        status:
+          type: string
+          enum:
+          - CREATED
+          - PAID
+          - CONFIRMED
+          - CANCELLED
+        total:
+          type: number
+        clientId:
+          type: integer
+          format: int64
+        unitId:
+          type: integer
+          format: int64
+        createdAt:
+          type: string
+          format: date-time
+    PaymentMethodRequest:
+      type: object
+      properties:
+        method:
+          type: string
+    RegisterStockProductInput:
+      type: object
+      properties:
+        productId:
+          type: integer
+          format: int64
+          example: 3
+        unitId:
+          type: integer
+          format: int64
+          example: 1
+        price:
+          type: number
+          example: "8.00"
+        stock:
+          type: integer
+          format: int32
+          example: 100
+          minimum: 0
+        available:
+          type: boolean
+          example: true
+      required:
+      - available
+      - price
+      - productId
+      - stock
+      - unitId
+    LoginInput:
+      type: object
+      properties:
+        email:
+          type: string
+          example: email@email.com
+        password:
+          type: string
+          example: "12345678"
+      required:
+      - email
+      - password
+    AuthOutput:
+      type: object
+      properties:
+        access_token:
+          type: string
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        expire_in:
+          type: integer
+          format: int64
+          example: 3600
+        token_type:
+          type: string
+          example: Bearer
+    RegisterAssociatedInput:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Nome Completo
+          example: João da Silca
+        email:
+          type: string
+          description: Email
+          example: joao@email.com
+        password:
+          type: string
+          description: Senha
+          example: "12345678"
+        cpf:
+          type: string
+          description: CPF
+          example: "72319680071"
+        role:
+          type: string
+          description: Papel do Usuário
+          example: ATENDENTE
+        unitCode:
+          type: integer
+          format: int32
+          description: Código da Unidade
+          example: 103
+        active:
+          type: boolean
+          description: Status do Usuário
+          example: true
+      required:
+      - active
+      - cpf
+      - email
+      - name
+      - password
+      - role
+      - unitCode
+    Pageable:
+      type: object
+      properties:
+        page:
+          type: integer
+          format: int32
+          minimum: 0
+        size:
+          type: integer
+          format: int32
+          minimum: 1
+        sort:
+          type: array
+          items:
+            type: string
+    PageUserOutput:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/UserOutput"
+        number:
+          type: integer
+          format: int32
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        first:
+          type: boolean
+        last:
+          type: boolean
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        empty:
+          type: boolean
+    PageableObject:
+      type: object
+      properties:
+        offset:
+          type: integer
+          format: int64
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        pageNumber:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        paged:
+          type: boolean
+        unpaged:
+          type: boolean
+    SortObject:
+      type: object
+      properties:
+        empty:
+          type: boolean
+        sorted:
+          type: boolean
+        unsorted:
+          type: boolean
+    PageUnitOutput:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnitOutput"
+        number:
+          type: integer
+          format: int32
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        first:
+          type: boolean
+        last:
+          type: boolean
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        empty:
+          type: boolean
+    PageProductOutput:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductOutput"
+        number:
+          type: integer
+          format: int32
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        first:
+          type: boolean
+        last:
+          type: boolean
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        empty:
+          type: boolean
+    ClientEntity:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        phone:
+          type: string
+        street:
+          type: string
+        number:
+          type: integer
+          format: int32
+        complement:
+          type: string
+        neighborhood:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        zipCode:
+          type: string
+        user:
+          $ref: "#/components/schemas/UserEntity"
+    LoyaltyTransactionEntity:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        client:
+          $ref: "#/components/schemas/ClientEntity"
+        points:
+          type: integer
+          format: int32
+        type:
+          type: string
+          enum:
+          - EARN
+          - REDEEM
+        createdAt:
+          type: string
+          format: date-time
+    RoleEntity:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+    UserEntity:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        cpf:
+          type: string
+        email:
+          type: string
+        passwordHash:
+          type: string
+        roles:
+          type: array
+          items:
+            $ref: "#/components/schemas/RoleEntity"
+          uniqueItems: true
+        active:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    PageStockProductOutput:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/StockProductOutput"
+        number:
+          type: integer
+          format: int32
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        first:
+          type: boolean
+        last:
+          type: boolean
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        empty:
+          type: boolean
+    PageClientOutput:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClientOutput"
+        number:
+          type: integer
+          format: int32
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        first:
+          type: boolean
+        last:
+          type: boolean
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        empty:
+          type: boolean
+    PageAssociatedOutput:
+      type: object
+      properties:
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/AssociatedOutput"
+        number:
+          type: integer
+          format: int32
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        first:
+          type: boolean
+        last:
+          type: boolean
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        empty:
+          type: boolean
+  securitySchemes:
+    bearerAuth:
+      type: http
+      name: Authorization
+      scheme: bearer
+      bearerFormat: JWT
